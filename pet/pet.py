@@ -6,7 +6,7 @@ pet-light.svg and pet-dark.svg. The README picks whichever matches your GitHub t
 
 The Fuzzy Bee naps with just its fluffy crown peeking up until a golden honey commit
 drops in. It pops up, flutters its wings, gulps the next commit, and speaks word by
-word in a pixel speech bubble: "hi, i'm logan / full stack dev / at fuzzy team".
+word in a pixel speech bubble: "hi, i'm logan / full stack dev / + fuzzy macro".
 Its glasses drop on, it hops happily, blinks while you read, then settles back down
 for a nap.
 
@@ -170,6 +170,7 @@ GLYPHS = {
     "m": [".....", ".....", "##.#.", "#.#.#", "#.#.#", "#.#.#", "#.#.#", ".....", "....."],
     "n": ["....", "....", "###.", "#..#", "#..#", "#..#", "#..#", "....", "...."],
     "o": ["....", "....", ".##.", "#..#", "#..#", "#..#", ".##.", "....", "...."],
+    "r": ["....", "....", "#.##", "##..", "#...", "#...", "#...", "....", "...."],
     "s": ["....", "....", ".###", "#...", ".##.", "...#", "###.", "....", "...."],
     "t": ["...", ".#.", "###", ".#.", ".#.", ".#.", ".##", "...", "..."],
     "u": ["....", "....", "#..#", "#..#", "#..#", "#..#", ".###", "....", "...."],
@@ -324,7 +325,7 @@ def draw(theme, st):
     LINES = [
         [("hi,", 2.55, 1), ("i'm", 2.9, 1), ("logan", 3.25, 2)],
         [("full", 4.7, 1), ("stack", 5.02, 1), ("dev", 5.34, 1)],
-        [("at", 5.7, 1), ("fuzzy", 6.02, 2), ("team", 6.38, 1)],
+        [("+", 5.7, 1), ("fuzzy", 6.02, 2), ("macro", 6.38, 2)],
     ]
     asleep, awake = [(0, T_WAKE), (T_SLEEP, CYCLE)], [(T_WAKE, T_SLEEP)]
     chatter = [(1.8, 2.04)] + [
@@ -651,7 +652,7 @@ def draw(theme, st):
 
     title = (
         f"a tiny pixel fuzzy bee pops up when a golden honey commit drops in, flutters its wings "
-        f"and says hi, i'm logan, full stack dev at fuzzy team, then puts on its glasses. "
+        f"and says hi, i'm logan, full stack dev + fuzzy macro, then puts on its glasses. "
         f"it ate {plural(st['week'], 'contribution')} this week and is on a {st['streak']} day streak"
     )
     keyframes = "".join(f"@keyframes {name}{{{body}}}" for body, name in kf.items())
