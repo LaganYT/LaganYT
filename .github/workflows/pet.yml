@@ -1,0 +1,38 @@
+# Redraws pet/pet-light.svg and pet/pet-dark.svg from my GitHub contribution
+# graph and saves them when the numbers change.
+name: feed the fuzzy bee
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - pet/pet.py
+      - pet/art/**
+      - .github/workflows/pet.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pet
+
+jobs:
+  feed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - name: draw the fuzzy bee from my contribution graph
+        run: python3 pet/pet.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: save it if the numbers changed
+        run: |
+          git add pet/pet-light.svg pet/pet-dark.svg
+          if git diff --cached --quiet; then echo "nothing new to eat"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "feed the fuzzy bee"
+          git push
